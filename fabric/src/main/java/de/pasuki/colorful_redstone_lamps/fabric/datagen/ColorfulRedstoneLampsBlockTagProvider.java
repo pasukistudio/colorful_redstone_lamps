@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.DyeColor;
@@ -38,10 +39,10 @@ public final class ColorfulRedstoneLampsBlockTagProvider extends FabricTagsProvi
 
         for (DyeColor color : DyeColor.values()) {
             for (var group : List.of(ModBlocks.LAMPS, ModBlocks.LAMP_PANELS, ModBlocks.LAMP_SLABS, ModBlocks.LAMP_STAIRS)) {
-                lampsTag.add(group.get(color).getKey());
+                lampsTag.add(ResourceKey.create(Registries.BLOCK, group.get(color).getId()));
             }
             for (var group : List.of(ModBlocks.INVERTED_LAMPS, ModBlocks.INVERTED_LAMP_PANELS, ModBlocks.INVERTED_LAMP_SLABS, ModBlocks.INVERTED_LAMP_STAIRS)) {
-                invertedTag.add(group.get(color).getKey());
+                invertedTag.add(ResourceKey.create(Registries.BLOCK, group.get(color).getId()));
             }
         }
 

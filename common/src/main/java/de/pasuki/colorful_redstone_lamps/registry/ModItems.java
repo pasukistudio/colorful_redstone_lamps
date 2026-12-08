@@ -1,8 +1,6 @@
 package de.pasuki.colorful_redstone_lamps.registry;
 
 import de.pasuki.colorful_redstone_lamps.ColorfulRedstoneLamps;
-import dev.architectury.registry.registries.DeferredRegister;
-import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -17,25 +15,24 @@ import java.util.Map;
 public final class ModItems {
     private ModItems() {}
 
-    public static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ColorfulRedstoneLamps.MOD_ID, Registries.ITEM);
+    public static final ModRegistry<Item> ITEMS = new ModRegistry<>();
 
-    public static final Map<DyeColor, RegistrySupplier<Item>> LAMP_ITEMS =
+    public static final Map<DyeColor, ModRegistry.Entry<Item>> LAMP_ITEMS =
             new EnumMap<>(DyeColor.class);
-    public static final Map<DyeColor, RegistrySupplier<Item>> INVERTED_LAMP_ITEMS =
+    public static final Map<DyeColor, ModRegistry.Entry<Item>> INVERTED_LAMP_ITEMS =
             new EnumMap<>(DyeColor.class);
-    public static final Map<DyeColor, RegistrySupplier<Item>> LAMP_PANEL_ITEMS =
+    public static final Map<DyeColor, ModRegistry.Entry<Item>> LAMP_PANEL_ITEMS =
             new EnumMap<>(DyeColor.class);
-    public static final Map<DyeColor, RegistrySupplier<Item>> INVERTED_LAMP_PANEL_ITEMS =
+    public static final Map<DyeColor, ModRegistry.Entry<Item>> INVERTED_LAMP_PANEL_ITEMS =
             new EnumMap<>(DyeColor.class);
 
-    public static final Map<DyeColor, RegistrySupplier<Item>> LAMP_SLAB_ITEMS =
+    public static final Map<DyeColor, ModRegistry.Entry<Item>> LAMP_SLAB_ITEMS =
             new EnumMap<>(DyeColor.class);
-    public static final Map<DyeColor, RegistrySupplier<Item>> INVERTED_LAMP_SLAB_ITEMS =
+    public static final Map<DyeColor, ModRegistry.Entry<Item>> INVERTED_LAMP_SLAB_ITEMS =
             new EnumMap<>(DyeColor.class);
-    public static final Map<DyeColor, RegistrySupplier<Item>> LAMP_STAIR_ITEMS =
+    public static final Map<DyeColor, ModRegistry.Entry<Item>> LAMP_STAIR_ITEMS =
             new EnumMap<>(DyeColor.class);
-    public static final Map<DyeColor, RegistrySupplier<Item>> INVERTED_LAMP_STAIR_ITEMS =
+    public static final Map<DyeColor, ModRegistry.Entry<Item>> INVERTED_LAMP_STAIR_ITEMS =
             new EnumMap<>(DyeColor.class);
 
     static {
@@ -52,14 +49,10 @@ public final class ModItems {
         }
     }
 
-    private static void registerBlockItem(Map<DyeColor, RegistrySupplier<Item>> items, DyeColor color, String name,
-                                          Map<DyeColor, RegistrySupplier<Block>> blocks) {
+    private static void registerBlockItem(Map<DyeColor, ModRegistry.Entry<Item>> items, DyeColor color, String name,
+                                          Map<DyeColor, ModRegistry.Entry<Block>> blocks) {
         items.put(color, ITEMS.register(name, () -> new BlockItem(blocks.get(color).get(),
                 new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM,
                         Identifier.fromNamespaceAndPath(ColorfulRedstoneLamps.MOD_ID, name))))));
-    }
-
-    public static void register() {
-        ITEMS.register();
     }
 }

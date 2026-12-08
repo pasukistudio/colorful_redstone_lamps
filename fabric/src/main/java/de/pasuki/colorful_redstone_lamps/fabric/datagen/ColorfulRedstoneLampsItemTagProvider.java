@@ -5,7 +5,7 @@ import java.util.Map;
 import de.pasuki.colorful_redstone_lamps.ColorfulRedstoneLamps;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.resources.ResourceKey;
-import dev.architectury.registry.registries.RegistrySupplier;
+import de.pasuki.colorful_redstone_lamps.registry.ModRegistry;
 import de.pasuki.colorful_redstone_lamps.registry.ModBlocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
@@ -59,7 +59,7 @@ public final class ColorfulRedstoneLampsItemTagProvider extends FabricTagsProvid
         anyLampTag.addTag(INVERTED_LAMPS);
     }
 
-    private static ResourceKey<Item> itemKey(Map<DyeColor, RegistrySupplier<Block>> blocks, DyeColor color) {
+    private static ResourceKey<Item> itemKey(Map<DyeColor, ModRegistry.Entry<Block>> blocks, DyeColor color) {
         return ResourceKey.create(Registries.ITEM, blocks.get(color).getId());
     }
 }

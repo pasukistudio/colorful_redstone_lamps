@@ -78,7 +78,7 @@ Your builds deserve better lighting.
 
 ## 📦 Compatibility
 
-**Minecraft:** 26.3  
+**Minecraft:** 26.4  
 **Loader:** Fabric, NeoForge
 
 ***
