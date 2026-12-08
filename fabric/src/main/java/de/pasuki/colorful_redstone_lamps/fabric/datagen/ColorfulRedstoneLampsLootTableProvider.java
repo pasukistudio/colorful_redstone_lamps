@@ -97,7 +97,6 @@ public final class ColorfulRedstoneLampsLootTableProvider implements DataProvide
         JsonObject function = new JsonObject();
         function.addProperty("function", "minecraft:set_count");
         function.addProperty("count", 2.0);
-        function.addProperty("add", true);
         function.add("conditions", conditions);
 
         JsonArray functions = new JsonArray();
