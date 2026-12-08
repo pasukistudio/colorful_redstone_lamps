@@ -7,7 +7,6 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "add": true,
               "conditions": [
                 {
                   "block": "colorful_redstone_lamps:purple_redstone_lamp_slab",
