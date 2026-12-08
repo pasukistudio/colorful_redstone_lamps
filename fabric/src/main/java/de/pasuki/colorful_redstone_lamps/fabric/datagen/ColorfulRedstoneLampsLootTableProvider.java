@@ -71,7 +71,7 @@ public final class ColorfulRedstoneLampsLootTableProvider implements DataProvide
         entry.addProperty("type", "minecraft:item");
         entry.addProperty("name", MOD_ID + ":" + blockPath);
         if (slab) {
-            entry.add("functions", doubleSlabCount(blockPath));
+            entry.add("modifier", doubleSlabCount(blockPath));
         }
         entries.add(entry);
 
@@ -83,26 +83,22 @@ public final class ColorfulRedstoneLampsLootTableProvider implements DataProvide
     }
 
     private static JsonArray doubleSlabCount(String blockPath) {
-        JsonObject properties = new JsonObject();
-        properties.addProperty("type", "double");
+        JsonObject state = new JsonObject();
+        state.addProperty("type", "double");
 
         JsonObject condition = new JsonObject();
-        condition.addProperty("condition", "minecraft:block_state_property");
-        condition.addProperty("block", MOD_ID + ":" + blockPath);
-        condition.add("properties", properties);
+        condition.addProperty("type", "minecraft:match_block");
+        condition.addProperty("blocks", MOD_ID + ":" + blockPath);
+        condition.add("state", state);
 
-        JsonArray conditions = new JsonArray();
-        conditions.add(condition);
+        JsonObject modifier = new JsonObject();
+        modifier.addProperty("type", "minecraft:set_count");
+        modifier.add("condition", condition);
+        modifier.addProperty("count", 2);
 
-        JsonObject function = new JsonObject();
-        function.addProperty("function", "minecraft:set_count");
-        function.addProperty("count", 2.0);
-        function.addProperty("add", true);
-        function.add("conditions", conditions);
-
-        JsonArray functions = new JsonArray();
-        functions.add(function);
-        return functions;
+        JsonArray modifiers = new JsonArray();
+        modifiers.add(modifier);
+        return modifiers;
     }
 
     private static Identifier id(String path) {
