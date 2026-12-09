@@ -65,6 +65,9 @@ public final class ColorfulRedstoneLampsLootTableProvider implements DataProvide
         JsonArray pools = new JsonArray();
         JsonObject pool = new JsonObject();
         pool.addProperty("rolls", 1);
+        if (!slab) {
+            survivesExplosion(pool);
+        }
 
         JsonArray entries = new JsonArray();
         JsonObject entry = new JsonObject();
@@ -80,6 +83,21 @@ public final class ColorfulRedstoneLampsLootTableProvider implements DataProvide
 
         root.add("pools", pools);
         return root;
+    }
+
+    /** Like vanilla: after an explosion only some of the blocks drop. */
+    private static void survivesExplosion(JsonObject pool) {
+        JsonObject condition = new JsonObject();
+        condition.addProperty("condition", "minecraft:survives_explosion");
+        JsonArray conditions = new JsonArray();
+        conditions.add(condition);
+        pool.add("conditions", conditions);
+    }
+
+    private static JsonObject explosionDecay() {
+        JsonObject function = new JsonObject();
+        function.addProperty("function", "minecraft:explosion_decay");
+        return function;
     }
 
     private static JsonArray doubleSlabCount(String blockPath) {
@@ -101,6 +119,7 @@ public final class ColorfulRedstoneLampsLootTableProvider implements DataProvide
 
         JsonArray functions = new JsonArray();
         functions.add(function);
+        functions.add(explosionDecay());
         return functions;
     }
 
