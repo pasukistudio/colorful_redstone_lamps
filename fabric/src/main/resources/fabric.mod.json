@@ -9,9 +9,9 @@
   ],
   "contact": {
     "Discord": "https://discord.gg/9y97PyeD6s",
-    "sources": "https://github.com/PasukiTV/colorful_redstone_lamps"
+    "sources": "https://github.com/pasukistudio/colorful_redstone_lamps"
   },
-  "license": "CC0-1.0",
+  "license": "MIT",
   "icon": "assets/colorful_redstone_lamps/icon.png",
   "environment": "*",
   "entrypoints": {
