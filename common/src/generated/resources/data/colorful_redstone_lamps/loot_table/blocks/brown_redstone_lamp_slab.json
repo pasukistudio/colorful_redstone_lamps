@@ -16,6 +16,9 @@
                 }
               },
               "count": 2
+            },
+            {
+              "type": "minecraft:explosion_decay"
             }
           ],
           "name": "colorful_redstone_lamps:brown_redstone_lamp_slab"
