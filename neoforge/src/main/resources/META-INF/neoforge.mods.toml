@@ -18,22 +18,15 @@ It also adds inverted lamps, which behave opposite to normal lamps and turn off 
 [[dependencies.colorful_redstone_lamps]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.11,)"
+versionRange = "[26.4.0.0-beta,26.5)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.colorful_redstone_lamps]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.11,)"
+versionRange = "[26.4,26.5)"
 ordering = "NONE"
-side = "BOTH"
-
-[[dependencies.colorful_redstone_lamps]]
-modId = "architectury"
-type = "required"
-versionRange = "[19.0.1,)"
-ordering = "AFTER"
 side = "BOTH"
 
 [[mixins]]
